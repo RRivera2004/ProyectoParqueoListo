@@ -1,0 +1,9 @@
+# id|nombre|tipo|capacidad|ocupados
+Z-01|Entrada principal|Callejon|5|2
+Z-02|Callejon A|Callejon|6|4
+Z-03|Callejon B|Callejon|6|1
+Z-04|Callejon C|Callejon|6|0
+Z-05|Patio trasero|Zona|10|3
+Z-06|Zona VIP|Zona|4|4
+Z-07|Calle lateral|Desborde|20|5
+Z-08|Salon de eventos|Temporal|12|0
