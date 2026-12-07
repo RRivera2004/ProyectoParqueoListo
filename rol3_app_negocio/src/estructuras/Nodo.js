@@ -9,14 +9,22 @@ export class Nodo {
   }
 
   // Devuelve el dato guardado en el nodo.
-  getDato() {}
+  getDato() {
+    return this.#dato;
+  }
 
   // Cambia el dato guardado en el nodo.
-  setDato(dato) {}
+  setDato(dato) {
+    this.#dato = dato;
+  }
 
   // Devuelve el nodo siguiente (o null si es el último).
-  getSiguiente() {}
+  getSiguiente() {
+    return this.#siguiente;
+  }
 
   // Cambia el nodo siguiente.
-  setSiguiente(nodo) {}
+  setSiguiente(nodo) {
+    this.#siguiente = nodo;
+  }
 }
