@@ -7,6 +7,7 @@ public:
     static const int CAPACIDAD = 100;
 
     ColaEstatica();
+    ~ColaEstatica();
 
     bool estaVacia() const;
     bool estaLlena() const;

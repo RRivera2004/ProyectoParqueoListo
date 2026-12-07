@@ -5,6 +5,8 @@
 ColaEstatica::ColaEstatica()
     : frenteIndex(0), finalIndex(-1), contador(0) {}
 
+ColaEstatica::~ColaEstatica() {}
+
 bool ColaEstatica::estaVacia() const {
     return contador == 0;
 }
