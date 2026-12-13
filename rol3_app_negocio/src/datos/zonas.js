@@ -41,3 +41,13 @@ export function cargarZonas(texto) {
 
   return { lista, errores };
 }
+
+// Convierte la lista de zonas al texto de zonas.txt (contrato): una línea por zona, columnas con |.
+export function serializarZonas(lista) {
+  const filas = lista
+    .mostrar()
+    .map((z) => [z.id, z.nombre, z.tipo, z.capacidad, z.ocupados].join('|'));
+  return ['# id|nombre|tipo|capacidad|ocupados', ...filas].join('\n');
+}
+
+export const tieneEspacio = (z) => z.ocupados < z.capacidad;

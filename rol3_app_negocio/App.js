@@ -6,12 +6,14 @@ import MapaScreen from './src/screens/MapaScreen';
 import RecursivoScreen from './src/screens/RecursivoScreen';
 import ZonasScreen from './src/screens/ZonasScreen';
 import PruebasScreen from './src/screens/PruebasScreen';
+import BigOScreen from './src/screens/BigOScreen';
 
 const PANTALLAS = {
   Mapa: MapaScreen,
   Recursivo: RecursivoScreen,
   Zonas: ZonasScreen,
   Pruebas: PruebasScreen,
+  BigO: BigOScreen,
 };
 
 export default function App() {

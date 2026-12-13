@@ -16,10 +16,16 @@ export class ListaEnlazada {
     this.#comparar = comparar;
   }
 
-  // Busca el primer nodo cuyo dato es igual a x. Devuelve null si no existe.
+  // x puede ser un valor (se compara con `comparar`) o una función criterio (dato) => boolean.
+  #coincide(x) {
+    return typeof x === 'function' ? x : (dato) => this.#comparar(dato, x);
+  }
+
+  // Busca el primer nodo que coincide con x. Devuelve null si no existe.
   #nodoDe(x) {
+    const coincide = this.#coincide(x);
     let actual = this.#cabeza;
-    while (actual !== null && !this.#comparar(actual.getDato(), x)) {
+    while (actual !== null && !coincide(actual.getDato())) {
       actual = actual.getSiguiente();
     }
     return actual;
@@ -59,6 +65,7 @@ export class ListaEnlazada {
   }
 
   // Busca x y devuelve el dato guardado en la lista, o null si no existe.
+  // x puede ser una función criterio: buscar((z) => z.ocupados < z.capacidad) = primera zona con espacio.
   buscar(x) {
     const nodo = this.#nodoDe(x);
     return nodo === null ? null : nodo.getDato();
@@ -66,9 +73,10 @@ export class ListaEnlazada {
 
   // Elimina el nodo que contiene x. Devuelve false si x no existe. Mantiene cabeza y cola correctas.
   eliminar(x) {
+    const coincide = this.#coincide(x);
     let anterior = null;
     let actual = this.#cabeza;
-    while (actual !== null && !this.#comparar(actual.getDato(), x)) {
+    while (actual !== null && !coincide(actual.getDato())) {
       anterior = actual;
       actual = actual.getSiguiente();
     }

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import CadenaDeNodos from '../componentes/CadenaDeNodos';
-import { espaciosLibres } from '../datos/zonas';
+import { espaciosLibres, tieneEspacio } from '../datos/zonas';
 
 // Mapa del parqueo: dibuja la lista enlazada y deja operar sobre ella.
 export default function MapaScreen({ mapa }) {
@@ -91,6 +91,17 @@ export default function MapaScreen({ mapa }) {
     }
   };
 
+  const primeraConEspacio = () => {
+    const zona = lista.buscar(tieneEspacio);
+    if (zona === null) {
+      setMensaje('No hay ninguna zona con espacio (null).');
+      destacar({});
+    } else {
+      setMensaje(`Primera zona con espacio: ${zona.id} · ${zona.nombre} (${zona.ocupados}/${zona.capacidad}).`);
+      destacar({ [zona.id]: '#1a73e8' });
+    }
+  };
+
   const libres = lista.contarRecursivo(undefined, espaciosLibres);
 
   return (
@@ -110,6 +121,9 @@ export default function MapaScreen({ mapa }) {
 
       <Text style={styles.label}>Zona de referencia (id, ej. Z-03)</Text>
       <TextInput style={styles.input} value={idRef} onChangeText={setIdRef} autoCapitalize="characters" />
+      <View style={styles.fila}>
+        <Boton texto="Primera con espacio" onPress={primeraConEspacio} />
+      </View>
       <View style={styles.fila}>
         <Boton texto="Buscar" onPress={buscar} />
         <Boton texto="Eliminar" onPress={eliminar} />
