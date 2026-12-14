@@ -1,0 +1,6 @@
+Llegada ABC123: Estacionado en A1
+Llegada DEF456: Estacionado en A1
+Llegada GHI789: Estacionado en A2
+Salida ABC123: Retirado del callejon A1; movimientos de carros: 2
+Salida DEF456: Retirado del callejon A1; movimientos de carros: 0
+Total de movimientos: 2
