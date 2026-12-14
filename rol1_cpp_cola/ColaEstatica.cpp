@@ -2,23 +2,29 @@
 
 #include <iostream>
 
+// Inicializa la cola circular sin elementos.
 ColaEstatica::ColaEstatica()
     : frenteIndex(0), finalIndex(-1), contador(0) {}
 
+// No requiere liberar memoria dinamica porque usa un arreglo propio.
 ColaEstatica::~ColaEstatica() {}
 
+// Indica si el contador de elementos esta en cero.
 bool ColaEstatica::estaVacia() const {
     return contador == 0;
 }
 
+// Comprueba si el arreglo alcanzo su capacidad fija.
 bool ColaEstatica::estaLlena() const {
     return contador == CAPACIDAD;
 }
 
+// Devuelve la cantidad de elementos en la cola.
 int ColaEstatica::tamano() const {
     return contador;
 }
 
+// Agrega una placa al final del arreglo circular.
 bool ColaEstatica::enqueue(const std::string& placa) {
     if (estaLlena()) {
         std::cout << "Error: la cola esta llena.\n";
@@ -31,6 +37,7 @@ bool ColaEstatica::enqueue(const std::string& placa) {
     return true;
 }
 
+// Retira y devuelve la placa ubicada al frente.
 bool ColaEstatica::dequeue(std::string& placa) {
     if (estaVacia()) {
         std::cout << "Error: la cola esta vacia.\n";
@@ -49,6 +56,7 @@ bool ColaEstatica::dequeue(std::string& placa) {
     return true;
 }
 
+// Consulta la primera placa sin retirarla.
 bool ColaEstatica::frente(std::string& placa) const {
     if (estaVacia()) {
         std::cout << "Error: la cola esta vacia.\n";
@@ -59,6 +67,7 @@ bool ColaEstatica::frente(std::string& placa) const {
     return true;
 }
 
+// Consulta la ultima placa sin retirarla.
 bool ColaEstatica::final(std::string& placa) const {
     if (estaVacia()) {
         std::cout << "Error: la cola esta vacia.\n";
@@ -69,6 +78,7 @@ bool ColaEstatica::final(std::string& placa) const {
     return true;
 }
 
+// Imprime las placas respetando el orden de llegada.
 void ColaEstatica::mostrar() const {
     if (estaVacia()) {
         std::cout << "La cola esta vacia.\n";
