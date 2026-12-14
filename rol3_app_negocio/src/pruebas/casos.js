@@ -1,5 +1,5 @@
 import { ListaEnlazada } from '../estructuras/ListaEnlazada';
-import { cargarZonas, espaciosLibres, ZONAS_EJEMPLO } from '../datos/zonas';
+import { cargarZonas, espaciosLibres, serializarZonas, tieneEspacio, ZONAS_EJEMPLO } from '../datos/zonas';
 
 // Arma una lista de letras: lista('A', 'B') -> A, B
 function lista(...valores) {
@@ -174,6 +174,36 @@ export const GRUPOS = [
         nombre: 'archivo con línea mala → errores',
         esperado: 1,
         obtenido: () => cargarZonas('Z-01|Solo|tres').errores.length,
+      },
+    ],
+  },
+  {
+    titulo: 'Exportar y buscar con criterio',
+    casos: [
+      {
+        nombre: 'serializarZonas() reproduce zonas.txt',
+        esperado: ZONAS_EJEMPLO,
+        obtenido: () => serializarZonas(cargarZonas(ZONAS_EJEMPLO).lista),
+      },
+      {
+        nombre: 'exportar → importar conserva las 8 zonas',
+        esperado: 8,
+        obtenido: () => cargarZonas(serializarZonas(cargarZonas(ZONAS_EJEMPLO).lista)).lista.tamano(),
+      },
+      {
+        nombre: 'buscar(tieneEspacio) → primera zona con espacio',
+        esperado: 'Z-01',
+        obtenido: () => cargarZonas(ZONAS_EJEMPLO).lista.buscar(tieneEspacio).id,
+      },
+      {
+        nombre: 'buscar(tieneEspacio) con todo lleno',
+        esperado: null,
+        obtenido: () => cargarZonas('Z-01|A|Zona|2|2\nZ-02|B|Zona|1|1').lista.buscar(tieneEspacio),
+      },
+      {
+        nombre: 'buscar(tieneEspacio) en lista vacía',
+        esperado: null,
+        obtenido: () => new ListaEnlazada().buscar(tieneEspacio),
       },
     ],
   },
