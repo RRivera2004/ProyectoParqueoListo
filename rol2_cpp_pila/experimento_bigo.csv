@@ -1,0 +1,7 @@
+estructura,n,push_ns_por_op,pop_ns_por_op,contiene_ns_una_vez
+PilaEstatica,1000,3.7,2.42,240
+PilaEstatica,10000,3.81,2.332,2220
+PilaEstatica,100000,3.7288,2.4342,25080
+PilaEnlazada,1000,19.34,10.42,1500
+PilaEnlazada,10000,23.522,14.04,17160
+PilaEnlazada,100000,27.6722,12.462,292600

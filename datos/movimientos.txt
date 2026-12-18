@@ -1,6 +1,13 @@
-Llegada ABC123: Estacionado en A1
-Llegada DEF456: Estacionado en A1
-Llegada GHI789: Estacionado en A2
-Salida ABC123: Retirado del callejon A1; movimientos de carros: 2
-Salida DEF456: Retirado del callejon A1; movimientos de carros: 0
-Total de movimientos: 2
+# tipo|placa|hora_salida|ubicacion|movimientos
+LLEGADA|HAA101|18:00|A1|0
+LLEGADA|HAB202|17:00|A1|0
+LLEGADA|HAC303|16:00|A1|0
+LLEGADA|HAD404|15:00|A1|0
+LLEGADA|HAE505|14:00|A1|0
+LLEGADA|HAF606|13:00|A2|0
+LLEGADA|HAG707|19:00|A3|0
+LLEGADA|HAH808|20:00|Desborde|0
+SALIDA|HAA101|18:00|A1|8
+SALIDA|HAC303|16:00|A1|4
+SALIDA|HAE505|14:00|A1|0
+TOTAL|-|-|-|12
